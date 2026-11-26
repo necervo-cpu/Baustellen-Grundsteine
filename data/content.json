@@ -1,0 +1,436 @@
+{
+  "appTitle": "Baustellen-Grundsteine",
+  "appSubtitle": "Schnellreferenz für die Baustelle",
+  "categories": [
+    {
+      "id": "elektro",
+      "title": "Elektro",
+      "subtitle": "Kabel & Leitungen, Aderfarben, Querschnitte, Verlegung",
+      "icon": "bolt",
+      "description": "Strukturierte Vorlage für elektrotechnische Baustellen-Grundlagen. Alle Fachkarten dienen als Ausgangsbasis und werden schrittweise mit geprüften Normwerten ergänzt.",
+      "items": [
+        {
+          "id": "aderfarben-din-vde-0293",
+          "title": "Aderfarben nach DIN VDE 0293-308",
+          "summary": "Übersicht der genormten Aderkennzeichnung für drei- und fünfadrige Mantelleitungen in der Gebäudeinstallation.",
+          "icon": "cable",
+          "tags": [
+            "Aderfarben",
+            "DIN VDE 0293",
+            "NYM-J",
+            "Kennzeichnung"
+          ],
+          "specs": [
+            {
+              "label": "3-adrig (1-phasig)",
+              "value": "BN (L), BU (N), GNYE (PE)"
+            },
+            {
+              "label": "5-adrig (3-phasig)",
+              "value": "BN (L1), BK (L2), GY (L3), BU (N), GNYE (PE)"
+            },
+            {
+              "label": "Schutzleiter",
+              "value": "Grün-Gelb (ausschließlich PE)"
+            }
+          ],
+          "status": "Vorlage – Detaildaten folgen"
+        },
+        {
+          "id": "querschnitte-absicherung",
+          "title": "Leitungsquerschnitte & Absicherung",
+          "summary": "Erste Orientierung zu gängigen Kupferquerschnitten in der Hausinstallation. Die tatsächliche Absicherung hängt stets von Verlegeart, Häufung und Leitungslänge ab.",
+          "icon": "electric_meter",
+          "tags": [
+            "Querschnitt",
+            "Absicherung",
+            "Leitungsschutz",
+            "Kupfer"
+          ],
+          "specs": [
+            {
+              "label": "1,5 mm² (Standard)",
+              "value": "Beleuchtung / Steckdosen (Verlegeart prüfen)"
+            },
+            {
+              "label": "2,5 mm² (Verstärkt)",
+              "value": "Höhere Dauerlast / längere Zuleitungen"
+            },
+            {
+              "label": "6,0 mm² (Zuleitung)",
+              "value": "Unterverteilung / Großverbraucher nach Auslegung"
+            }
+          ],
+          "status": "Vorlage – Detaildaten folgen"
+        },
+        {
+          "id": "installationszonen",
+          "title": "Installationszonen (DIN 18015-3)",
+          "summary": "Vorzugszonen für die waagerechte und senkrechte Leitungsverlegung in Wänden zur Vermeidung von Anbohrschäden.",
+          "icon": "straighten",
+          "tags": [
+            "DIN 18015-3",
+            "Verlegezonen",
+            "Schlitze",
+            "Rohbau"
+          ],
+          "specs": [
+            {
+              "label": "Waagerecht oben/unten",
+              "value": "15–45 cm unter Decke bzw. über OKFF"
+            },
+            {
+              "label": "Waagerecht mitte",
+              "value": "90–120 cm über OKFF (Arbeitsflächen)"
+            },
+            {
+              "label": "Senkrecht",
+              "value": "10–30 cm ab Rohbauecke, Tür oder Fenster"
+            }
+          ],
+          "status": "Vorlage – Detaildaten folgen"
+        }
+      ]
+    },
+    {
+      "id": "rohrsysteme",
+      "title": "Rohrsysteme",
+      "subtitle": "Viega-Systeme, Presskonturen, Einstecktiefen, Werkstoffe",
+      "icon": "plumbing",
+      "description": "Herstellerbezogene Übersicht zu Rohrleitungs- und Presssystemen mit geprüften technischen Daten (viega.de).",
+      "subcategories": [
+        {
+          "id": "viega",
+          "title": "Viega",
+          "subtitle": "6 Pressverbindersysteme – offizielle Herstellerdaten (viega.de)",
+          "icon": "valve",
+          "systems": [
+            {
+              "id": "profipress",
+              "name": "Profipress (Kupfer)",
+              "shortDescription": "Strömungsoptimiertes Pressverbindersystem aus Kupfer, Rotguss oder Siliziumbronze für Kupferrohre in Trinkwasser-, Heizungs- und Industrieinstallationen.",
+              "icon": "plumbing",
+              "potableWaterAllowed": true,
+              "potableWaterBadge": "Trinkwasser geeignet",
+              "materials": {
+                "pipe": "Kupferrohr nach DIN EN 1057 und DVGW-Arbeitsblatt GW 392",
+                "fitting": "Kupfer (99,9 % Cu-DHP), Rotguss (CC499K) oder Siliziumbronze (CC246E / CW246E); ab d64,0 mit Edelstahl-Schneidring"
+              },
+              "applications": {
+                "allowed": [
+                  "Trinkwasserinstallationen (DIN 1988-200 / EN 806-2)",
+                  "Heizungsanlagen / Heizkörperanbindung (DIN EN 12828)",
+                  "Regenwasser-, Kühlwasser-, Druckluft- und Inertgasanlagen",
+                  "Industrie, Anlagenbau und Löschwasseranlagen (DIN 14462) nass"
+                ],
+                "excluded": [
+                  "Mit EPDM-Dichtelement nicht geeignet für Erdgas, Flüssiggas, Heizöl oder Dieselkraftstoffe",
+                  "Trinkwasser nur bei pH ≥ 7,4 (bzw. pH 7,0–7,4 mit TOC ≤ 1,5 mg/l)",
+                  "Solarthermie/Fernwärme/Niederdruckdampf: Profipress S (FKM) erforderlich – Werte: Herstellerdatenblatt prüfen"
+                ]
+              },
+              "dimensions": "d12–108,0 mm (DE-Schwerpunkt d12–64 mm; 76,1–108,0 mm je nach Regelwerk / Sanpress XL)",
+              "sealingAndMarking": {
+                "sealingElement": "EPDM (schwarz, vormontiert); optional FKM (Mod. 2286/2286XL/2386XL)",
+                "marking": "Grüner Punkt auf Pressende; Hersteller, Dimension, Charge, DVGW; ab d64,0 oranger Verpressindikator-Aufkleber",
+                "scContur": "Ja – Wasser 0,1–0,65 MPa (1–6,5 bar), Luft 22 hPa–0,3 MPa (22 mbar–3 bar)"
+              },
+              "operatingConditions": {
+                "maxPressure": "PN 16 (DGRL mit Kupferrohr EN 1057 / GW 392: PN 10)",
+                "maxTemperature": "Trinkwasser max. 80 °C (kurzzeitig 95 °C / 60 min); Heizung max. 105 °C; FKM: Herstellerdatenblatt prüfen"
+              },
+              "siteNotes": [
+                "PMP-Metall-Presskontur (kompatibel mit Viega Picco 24 kN / PT2 32 kN, Gelenkzugbacken P1/Z1 bis d35 bzw. Z2 bis d108,0)",
+                "Rohr rechtwinklig ablängen, entgraten, reinigen und Einstecktiefe markieren",
+                "Fließregel (DIN 1988-200): unedlere Metalle (verzinkter Stahl) vor Kupfer durchströmen; Übergang über Trennstücke aus Rotguss/Siliziumbronze",
+                "Heizungsanlagen gemäß VDI 2035 und DIN EN 12828 betreiben"
+              ],
+              "tags": [
+                "Kupfer",
+                "Cu-DHP",
+                "Trinkwasser",
+                "Heizung",
+                "EPDM",
+                "SC-Contur",
+                "PMP"
+              ],
+              "source": {
+                "label": "Viega-Systemseite öffnen",
+                "url": "https://www.viega.de/de/produkte/Pressverbindersysteme/Profipress.html",
+                "datasheetUrl": "https://www.viega.de/de/produkte/Katalog/Rohrleitungstechnik/Profipress.html"
+              },
+              "bild": "https://web-assets.viega.com/is/image/viegaprod/PI_Profipress_Profipress_S_PressConnectors_Staging_DE_2024%3Athumb-wide"
+            },
+            {
+              "id": "prestabo",
+              "name": "Prestabo",
+              "shortDescription": "Strömungsoptimiertes Pressverbindersystem aus unlegiertem, außen galvanisch verzinktem Stahl für geschlossene Heiz-, Kühl-, Druckluft- und Industrieanlagen.",
+              "icon": "build",
+              "potableWaterAllowed": false,
+              "potableWaterBadge": "Nicht für Trinkwasser",
+              "materials": {
+                "pipe": "Unlegierter Stahl 1.0308 (E235, außen galvanisch verzinkt, opt. PP-ummantelt); Druckluft-Sonderrohr 1.0215 (E220, sendzimirverzinkt)",
+                "fitting": "Unlegierter Stahl 1.0308, außen galvanisch verzinkt (blau chromatiert); ab d64,0 mit Edelstahl-Schneidring"
+              },
+              "applications": {
+                "allowed": [
+                  "Geschlossene Heizungs- und Kühlanlagen",
+                  "Industrie- und Anlagenbau",
+                  "Solaranlagen mit Flachkollektoren (Vakuumkollektoren nur mit FKM-Dichtelement)",
+                  "Druckluftanlagen (mit sendzimirverzinktem Systemrohr 1.0215 / Mod. 1106)"
+                ],
+                "excluded": [
+                  "Ausdrücklich NICHT für Trinkwasser- und Frischwasserinstallationen zugelassen!",
+                  "Systemrohr 1.0215 (Mod. 1106, sendzimirverzinkt) nicht geeignet für Heizungs- und Kühlanlagen"
+                ]
+              },
+              "dimensions": "d12–108,0 mm",
+              "sealingAndMarking": {
+                "sealingElement": "EPDM (schwarz, vormontiert); optional FKM (Mod. 2286/2386XL – Grenzwerte: Herstellerdatenblatt prüfen)",
+                "marking": "Roter Punkt auf Pressende, Symbol „Nicht für Trinkwasserinstallationen zugelassen“, rote Linie auf Rohren, roter Stopfen (1.0215: weiß), ab d64,0 oranger Aufkleber",
+                "scContur": "Ja – Wasser 0,1–0,65 MPa (1–6,5 bar), Luft 22 hPa–0,3 MPa (22 mbar–3 bar)"
+              },
+              "operatingConditions": {
+                "maxPressure": "PN 16 (DGRL mit Systemrohr 1.0308 / 1.0215: PN 10)",
+                "maxTemperature": "Heizung (EPDM, DIN EN 12828) max. 105 °C; FKM / Solar / Druckluft: Herstellerdatenblatt prüfen"
+              },
+              "siteNotes": [
+                "Verzinkung bietet bei Baufeuchte, Kondensat, Putz-/Spritzwasser oder Spachtelmassen keinen dauerhaften Außenkorrosionsschutz – geschlossenzellige Dämmung inkl. verklebter Schnittkanten und Trennfolien im Bodenaufbau verwenden",
+                "In nass gereinigten Räumen Heizkörperanschlüsse bevorzugt aus der Wand führen; Rohrenden mit Schutzkappen verschlossen halten",
+                "PMP-Metall-Presskontur (kompatibel mit Viega Picco / PT2); Einstecktiefe markieren, VDI 2035 & DIN EN 12828 beachten"
+              ],
+              "tags": [
+                "Stahl verzinkt",
+                "1.0308",
+                "Heizung",
+                "Kühlung",
+                "EPDM",
+                "SC-Contur",
+                "Nicht für Trinkwasser"
+              ],
+              "source": {
+                "label": "Viega-Systemseite öffnen",
+                "url": "https://www.viega.de/de/produkte/Pressverbindersysteme/Prestabo.html",
+                "datasheetUrl": "https://www.viega.de/de/produkte/Katalog/Rohrleitungstechnik/Prestabo.html"
+              },
+              "bild": "https://web-assets.viega.com/is/image/viegaprod/PI_Prestabo_PressConnectors_Staging_INT_2024%3Athumb-wide"
+            },
+            {
+              "id": "raxofix",
+              "name": "Raxofix",
+              "shortDescription": "Strömungsoptimiertes Presssystem mit raxialer Presstechnik für PE-X-Mehrschichtverbund- und Vollkunststoffrohre – ohne O-Ringe, Kalibrieren oder Aufweiten.",
+              "icon": "layers",
+              "potableWaterAllowed": true,
+              "potableWaterBadge": "Trinkwasser geeignet",
+              "materials": {
+                "pipe": "Formstabiles, sauerstoffdichtes PE-X-Mehrschichtverbundrohr (silbergrau) bzw. flexibles Vollkunststoffrohr (natur/DN 10); exakte Schichtbezeichnung: Herstellerdatenblatt prüfen",
+                "fitting": "Siliziumbronze (CC246E / CW246E) mit PPSU-Stützkörper und vormontierter Presshülse"
+              },
+              "applications": {
+                "allowed": [
+                  "Trinkwasserinstallationen (DIN 1988-200 / EN 806-2)",
+                  "Heizungs-, Regenwasser- und Druckluftanlagen (mit Mehrschichtverbundrohr)",
+                  "Heizung und Nahwärmeversorgung (Wärmepumpen-Anschlussset)"
+                ],
+                "excluded": [
+                  "Vollkunststoffrohr DN 10 im Katalog ausschließlich für Trinkwasserinstallationen gelistet",
+                  "Andere Einsatzbereiche und Medien nur nach Abstimmung mit Viega"
+                ]
+              },
+              "dimensions": "d16–63 mm (16, 20, 25, 32, 40, 50, 63 mm; Raxofix DN 10 Vollkunststoffrohr: d = 16 mm, s = 3,8 mm)",
+              "sealingAndMarking": {
+                "sealingElement": "Ohne O-Ring / ohne Elastomerdichtelement (raxiale Presstechnik mit PPSU-Stützkörper)",
+                "marking": "Grüner Punkt auf Pressende, integriertes Sichtfenster zur Einschubkontrolle, Hersteller, Dimension, Charge",
+                "scContur": "Ja – Wasser 0,1–0,65 MPa (1–6,5 bar), Luft 22 hPa–0,3 MPa (22 mbar–3 bar)"
+              },
+              "operatingConditions": {
+                "maxPressure": "Max. 1,0 MPa (10 bar); Wärmepumpen-Anschlussset max. 0,8 MPa (8 bar)",
+                "maxTemperature": "Trinkwasser max. 70 °C; Heizung max. 80 °C; Wärmepumpen-Anschlussset max. 70 °C"
+              },
+              "siteNotes": [
+                "Kein Kalibrieren, kein Aufweiten, kein Anfasen nötig – Rohr mit Rohrschere ablängen und über Sichtfenster Einstecktiefe prüfen",
+                "Eigene Raxofix-Systempressbacken erforderlich (PT2 / Picco für Raxofix und Raxinox; DN 10 kompatibel mit 16-mm-Backen)",
+                "Mischinstallationen mit metallenen Systemen sind unabhängig von der Fließrichtung zulässig"
+              ],
+              "tags": [
+                "Mehrschichtverbund",
+                "Siliziumbronze",
+                "PPSU",
+                "ohne O-Ring",
+                "Trinkwasser",
+                "Heizung",
+                "SC-Contur"
+              ],
+              "source": {
+                "label": "Viega-Systemseite öffnen",
+                "url": "https://www.viega.de/de/produkte/Pressverbindersysteme/Raxofix.html",
+                "datasheetUrl": "https://www.viega.de/de/produkte/Katalog/Rohrleitungstechnik/Raxofix.html"
+              },
+              "bild": "https://web-assets.viega.com/is/image/viegaprod/PI_Raxofix_PressConnectors_Staging_INT_2024%3Athumb-wide"
+            },
+            {
+              "id": "temponox",
+              "name": "Temponox",
+              "shortDescription": "Strömungsoptimiertes Edelstahl-Komplettsystem für geschlossene Heiz- und Kühlkreisläufe mit Außenkorrosionsschutz gegen Feuchtigkeit und Kondensat.",
+              "icon": "thermostat",
+              "potableWaterAllowed": false,
+              "potableWaterBadge": "Nicht für Trinkwasser",
+              "materials": {
+                "pipe": "Nichtrostender Edelstahl 1.4520 (AISI 430Ti), lasergeschweißt",
+                "fitting": "Nichtrostender Edelstahl 1.4301; ab d76,1 mit Edelstahl-Schneidring"
+              },
+              "applications": {
+                "allowed": [
+                  "Geschlossene Heizungs- und Kühlanlagen",
+                  "Druckluft- und Industrieanlagen",
+                  "Solaranlagen mit Flachkollektoren (Vakuumkollektoren nur mit FKM-Dichtelement)"
+                ],
+                "excluded": [
+                  "Ausdrücklich NICHT für Trinkwasser- und Frischwasserinstallationen zugelassen!",
+                  "Keine Vermischung mit Trinkwasser-Edelstahlsystemen (Sanpress / Sanpress Inox)"
+                ]
+              },
+              "dimensions": "Verbinder d15–54 und 76,1–108,0 mm; Rohre d15–54 und 64,0–108,0 mm",
+              "sealingAndMarking": {
+                "sealingElement": "EPDM (schwarz, vormontiert); optional FKM (Mod. 2286/2386XL – Grenzwerte: Herstellerdatenblatt prüfen)",
+                "marking": "Brauner Punkt auf Pressende, zwei braune Linien auf Rohren, brauner Stopfen, Symbol „Nicht für Trinkwasser“, 4 tastbare Markierungen, ab d76,1 brauner Aufkleber",
+                "scContur": "Ja – Wasser 0,1–0,65 MPa (1–6,5 bar), Luft 22 hPa–0,3 MPa (22 mbar–3 bar)"
+              },
+              "operatingConditions": {
+                "maxPressure": "PN 16 (auch unter DGRL mit Systemrohr 1.4520: PN 16)",
+                "maxTemperature": "Heizung (EPDM, DIN EN 12828) max. 105 °C; FKM-Grenzwerte: Herstellerdatenblatt prüfen"
+              },
+              "siteNotes": [
+                "Durch Edelstahl keine zusätzlichen Schutzmaßnahmen gegen Außenkorrosion bei Wischwasser oder Kondensat in geschlossenen Kühlkreisläufen nötig",
+                "Vor hohen Chlorid-Konzentrationen (Medium und Außeneinwirkung) schützen – genaue Grenzwerte: Herstellerdatenblatt prüfen",
+                "PMP-Metall-Presskontur (Picco/PT2); Einstecktiefe markieren; VDI 2035 & DIN EN 12828 beachten"
+              ],
+              "tags": [
+                "Edelstahl",
+                "1.4520",
+                "1.4301",
+                "Heizung",
+                "Kühlung",
+                "EPDM",
+                "SC-Contur",
+                "Nicht für Trinkwasser"
+              ],
+              "source": {
+                "label": "Viega-Systemseite öffnen",
+                "url": "https://www.viega.de/de/produkte/Pressverbindersysteme/Temponox.html",
+                "datasheetUrl": "https://www.viega.de/de/produkte/Katalog/Rohrleitungstechnik/Temponox.html"
+              },
+              "bild": "https://web-assets.viega.com/is/image/viegaprod/PI_Temponox_PressConnectors_Staging_INT_2024%3Alarge-wide"
+            },
+            {
+              "id": "sanpress",
+              "name": "Sanpress",
+              "shortDescription": "Strömungsoptimiertes Pressverbindersystem aus Rotguss oder Siliziumbronze für Edelstahlrohre in Trinkwasser-, Löschwasser- und Industrieinstallationen.",
+              "icon": "water_drop",
+              "potableWaterAllowed": true,
+              "potableWaterBadge": "Trinkwasser geeignet",
+              "materials": {
+                "pipe": "Nichtrostender Edelstahl 1.4401 (316L) oder 1.4521 (AISI 444, nickelfrei, PRE > 24), lasergeschweißt",
+                "fitting": "Rotguss (CC499K) oder Siliziumbronze (CC246E / CW246E; Katalog nennt auch Cu-DHP); ab d76,1 mit Edelstahl-Schneidring"
+              },
+              "applications": {
+                "allowed": [
+                  "Trinkwasserinstallationen (DIN 1988-200 / EN 806-2, UBA-BWGL)",
+                  "Heizungsanlagen (DIN EN 12828), Regenwasser, Druckluft, Landwirtschaft und Industrie",
+                  "Löschwasseranlagen (DIN 14462) nass sowie trocken / nass-trocken DN80 mit Rohr 1.4521"
+                ],
+                "excluded": [
+                  "Nutzung für abweichende Medien nur nach Abstimmung mit Viega (Medienliste prüfen)"
+                ]
+              },
+              "dimensions": "d12–108,0 mm (inkl. Sanpress XL 76,1–108,0 mm)",
+              "sealingAndMarking": {
+                "sealingElement": "EPDM (schwarz, vormontiert); optional FKM (Mod. 2286/2286XL)",
+                "marking": "Grüner Punkt auf Pressende; Rohrstopfen gelb (1.4401) bzw. grün (1.4521); ab d76,1 oranger Aufkleber; blauer Punkt auf LABS-freien Verbindern",
+                "scContur": "Ja – Wasser 0,1–0,65 MPa (1–6,5 bar), Luft 22 hPa–0,3 MPa (22 mbar–3 bar)"
+              },
+              "operatingConditions": {
+                "maxPressure": "PN 16 (DGRL mit Systemrohr 1.4521 oder 1.4401: PN 10)",
+                "maxTemperature": "Trinkwasser max. 80 °C (kurzzeitig 95 °C / 60 min); Heizung max. 105 °C; FKM: Herstellerdatenblatt prüfen"
+              },
+              "siteNotes": [
+                "Vor hohen Chlorid-Konzentrationen (Medium und Außeneinwirkung) schützen – genaue Grenzwerte: Herstellerdatenblatt prüfen",
+                "PMP-Metall-Presskontur (Picco/PT2); Rohr ablängen, entgraten, reinigen und Einstecktiefe markieren",
+                "Werkstoffauswahl nach DIN EN 12502-1 und UBA-BWGL; bei Heizung VDI 2035 & DIN EN 12828 beachten"
+              ],
+              "tags": [
+                "Rotguss",
+                "Siliziumbronze",
+                "Edelstahl",
+                "1.4401",
+                "1.4521",
+                "Trinkwasser",
+                "EPDM",
+                "SC-Contur"
+              ],
+              "source": {
+                "label": "Viega-Systemseite öffnen",
+                "url": "https://www.viega.de/de/produkte/Pressverbindersysteme/Sanpress.html",
+                "datasheetUrl": "https://www.viega.de/de/produkte/Katalog/Rohrleitungstechnik/Sanpress.html"
+              },
+              "bild": "https://web-assets.viega.com/is/image/viegaprod/PI_Sanpress_PressConnectors_Staging_INT_2024%3Alarge-wide"
+            },
+            {
+              "id": "sanpress-inox",
+              "name": "Sanpress Inox",
+              "shortDescription": "Hygienisches Edelstahl-Komplettsystem mit Pressverbindern aus 1.4401 für Trinkwasser-, Heizungs-, Solar-, Brandschutz- und Industrieinstallationen.",
+              "icon": "verified_user",
+              "potableWaterAllowed": true,
+              "potableWaterBadge": "Trinkwasser geeignet",
+              "materials": {
+                "pipe": "Nichtrostender Edelstahl 1.4401 (316L) oder 1.4521 (AISI 444, PRE > 24), lasergeschweißt",
+                "fitting": "Edelstahl 1.4401 (Katalog nennt teils auch Rotguss CC499K); ab d64,0 mit Edelstahl-Schneidring"
+              },
+              "applications": {
+                "allowed": [
+                  "Trinkwasserinstallationen (DIN 1988-200 / EN 806-2, UBA-BWGL)",
+                  "Heizungs-, Solar-, Regenwasser-, Druckluft- und Industrieanlagen (inkl. VE-Wasser & techn. Gase)",
+                  "Löschwasser (DIN 14462) und Sprinkleranlagen (VdS CEA 4001) mit Rohr 1.4521"
+                ],
+                "excluded": [
+                  "Nicht für Erd-/Flüssiggas, Heizöl oder Diesel (dafür Sanpress Inox G mit HNBR/gelb)",
+                  "Nicht für Seewasser/Salzwasser (dafür Seapress)"
+                ]
+              },
+              "dimensions": "d15–108,0 mm (inkl. Sanpress Inox XL 64,0 / 76,1 / 88,9 / 108,0 mm)",
+              "sealingAndMarking": {
+                "sealingElement": "EPDM (schwarz, vormontiert); optional FKM (Mod. 2286/2386XL) – Hinweis: viega.de-Übersichtsseite nennt teils HNBR, daher bei Sondermedien Herstellerdatenblatt prüfen",
+                "marking": "Grüner Punkt auf Pressende; Rohrstopfen gelb (1.4401) bzw. grün (1.4521); ab d64,0 oranger Verpressindikator-Aufkleber",
+                "scContur": "Ja – Wasser 0,1–0,65 MPa (1–6,5 bar), Luft 22 hPa–0,3 MPa (22 mbar–3 bar)"
+              },
+              "operatingConditions": {
+                "maxPressure": "PN 16 (DGRL: 1.4521 PN 16, 1.4401 PN 10; Sprinkler 1.4521 ≤ DN65 PN 16 / DN80–100 PN 12,5)",
+                "maxTemperature": "Trinkwasser max. 80 °C (kurzzeitig 95 °C / 60 min); Heizung max. 105 °C; FKM: Herstellerdatenblatt prüfen"
+              },
+              "siteNotes": [
+                "Vor hohen Chlorid-Konzentrationen (Medium und Außeneinwirkung) schützen – genaue Grenzwerte: Herstellerdatenblatt prüfen",
+                "PMP-Metall-Presskontur (Picco/PT2); Rohr ablängen, entgraten, reinigen und Einstecktiefe markieren",
+                "Smartloop-Inlinertechnik verfügbar; bei Heizungsanlagen VDI 2035 & DIN EN 12828 beachten"
+              ],
+              "tags": [
+                "Edelstahl",
+                "1.4401",
+                "1.4521",
+                "Trinkwasser",
+                "Sprinkler",
+                "EPDM",
+                "SC-Contur"
+              ],
+              "source": {
+                "label": "Viega-Systemseite öffnen",
+                "url": "https://www.viega.de/de/produkte/Pressverbindersysteme/Sanpress-Inox.html",
+                "datasheetUrl": "https://www.viega.de/de/produkte/Katalog/Rohrleitungstechnik/Sanpress-Inox.html"
+              },
+              "bild": "https://web-assets.viega.com/is/image/viegaprod/PI_Sanpress_Inox_PressConnectors_Staging_INT_2024%3Alarge-wide"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

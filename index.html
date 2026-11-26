@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Baustellen-Grundsteine</title>
+  <meta name="description" content="Schnellreferenz für die Baustelle: Elektro- und Rohrsysteme-Grundlagen auf einen Blick.">
+  <script>
+    (function () {
+      var theme = null;
+      try {
+        var saved = localStorage.getItem('bg-theme');
+        if (saved === 'dark' || saved === 'light') {
+          theme = saved;
+        }
+      } catch (e) {}
+      if (!theme) {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+          ? 'light'
+          : 'dark';
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
+
+  <header class="mobile-header">
+    <div class="mobile-header-slot">
+      <a href="#start" class="icon-btn" id="mobile-back-btn" aria-label="Zurück zur Startseite" hidden>
+        <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>
+      </a>
+    </div>
+    <span class="mobile-header-title" id="mobile-title">Baustellen-Grundsteine</span>
+    <div class="mobile-header-slot mobile-header-slot--end">
+      <button type="button" class="icon-btn order-toggle-btn order-toggle-btn--mobile" data-order-toggle aria-label="Bestellliste öffnen">
+        <span class="material-symbols-rounded" aria-hidden="true">receipt_long</span>
+        <span class="order-badge" data-order-count hidden>0</span>
+      </button>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Darstellung wechseln">
+        <span class="material-symbols-rounded" data-theme-icon aria-hidden="true">light_mode</span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="sidebar" aria-label="Hauptnavigation">
+    <div class="sidebar-brand">
+      <span class="material-symbols-rounded sidebar-brand-icon" aria-hidden="true">architecture</span>
+      <div class="sidebar-brand-text">
+        <span class="sidebar-brand-title">Baustellen-Grundsteine</span>
+        <span class="sidebar-brand-subtitle">Schnellreferenz</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Kategorien">
+      <a class="nav-link is-active" href="#start" data-route="start" aria-current="page">
+        <span class="material-symbols-rounded" aria-hidden="true">home</span>
+        <span>Startseite</span>
+      </a>
+      <a class="nav-link" href="#elektro" data-route="elektro">
+        <span class="material-symbols-rounded" aria-hidden="true">bolt</span>
+        <span>Elektro</span>
+      </a>
+      <a class="nav-link" href="#rohrsysteme" data-route="rohrsysteme">
+        <span class="material-symbols-rounded" aria-hidden="true">plumbing</span>
+        <span>Rohrsysteme</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" class="theme-toggle-btn order-toggle-btn" data-order-toggle aria-label="Bestellliste öffnen">
+        <span class="material-symbols-rounded" aria-hidden="true">receipt_long</span>
+        <span>Bestellliste</span>
+        <span class="order-badge" data-order-count hidden>0</span>
+      </button>
+      <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Darstellung wechseln">
+        <span class="material-symbols-rounded" data-theme-icon aria-hidden="true">light_mode</span>
+        <span data-theme-label>Hell</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="app-shell">
+    <main class="main-content" id="main-content">
+      <div class="content-container">
+        <header class="page-header">
+          <a href="#start" class="back-link" id="back-to-start" hidden>
+            <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>
+            <span>Zurück zur Startseite</span>
+          </a>
+          <h1 class="page-title" id="page-title">Baustellen-Grundsteine</h1>
+          <p class="page-subtitle" id="page-subtitle">Schnellreferenz für die Baustelle</p>
+        </header>
+
+        <section class="search-section" role="search" aria-label="Schnellsuche">
+          <div class="search-field-wrap">
+            <span class="material-symbols-rounded search-leading-icon" aria-hidden="true">search</span>
+            <label class="sr-only" for="global-search">Einträge durchsuchen</label>
+            <input
+              type="search"
+              id="global-search"
+              class="search-input"
+              placeholder="Thema, Norm, System oder Stichwort suchen…"
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <kbd id="search-shortcut" class="search-shortcut" aria-hidden="true">Strg+K</kbd>
+            <button type="button" id="search-clear" class="search-clear-btn" aria-label="Suche leeren" hidden>
+              <span class="material-symbols-rounded" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <p id="search-status" class="search-status" role="status" aria-live="polite" hidden></p>
+        </section>
+
+        <section id="app-view" aria-live="polite"></section>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <a class="bottom-nav-link is-active" href="#start" data-route="start" aria-current="page">
+      <span class="material-symbols-rounded" aria-hidden="true">home</span>
+      <span>Startseite</span>
+    </a>
+    <a class="bottom-nav-link" href="#elektro" data-route="elektro">
+      <span class="material-symbols-rounded" aria-hidden="true">bolt</span>
+      <span>Elektro</span>
+    </a>
+    <a class="bottom-nav-link" href="#rohrsysteme" data-route="rohrsysteme">
+      <span class="material-symbols-rounded" aria-hidden="true">plumbing</span>
+      <span>Rohrsysteme</span>
+    </a>
+  </nav>
+
+  <div id="order-backdrop" class="order-backdrop" hidden></div>
+  <aside id="order-panel" class="order-panel" role="dialog" aria-modal="true" aria-labelledby="order-panel-title" hidden></aside>
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite" hidden></div>
+  <div id="lightbox-backdrop" class="lightbox-backdrop" hidden></div>
+  <div id="image-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
