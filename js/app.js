@@ -14,6 +14,8 @@ const state = {
   data: null, articles: [], catalogError: false, route: START_ROUTE,
   categoryTab: 'overview', detailTab: 'specs',
   filters: { systemId: '', typ: '', dimension: '' },
+  searchFilters: { scope: '', systemId: '', typ: '', dimension: '' },
+  searchFiltersOpen: null,
   orderOpen: false, lightboxOpen: false, toastTimer: null,
   lastFocused: null, lightboxLastFocused: null
 };
@@ -175,9 +177,28 @@ function renderCurrentView() {
   if (query.trim()) {
     const trimmed = query.trim();
     const matches = collectMatches(categories, trimmed);
-    const articleMatches = searchArticles(state.articles, trimmed);
-    if (dom.searchStatus) { dom.searchStatus.hidden = false; dom.searchStatus.textContent = `${matches.length + articleMatches.length} Treffer für „${trimmed}“`; }
-    renderSearchView(dom.appView, matches, articleMatches, trimmed, { onReset: () => resetSearch(true), ...articleActionCallbacks() });
+    const allArticleMatches = searchArticles(state.articles, trimmed);
+    const filterOptions = getFilterOptions(allArticleMatches);
+    const sf = state.searchFilters;
+    if (sf.systemId && !filterOptions.systems.some((o) => o.id === sf.systemId)) sf.systemId = '';
+    if (sf.typ && !filterOptions.types.includes(sf.typ)) sf.typ = '';
+    if (sf.dimension && !filterOptions.dimensions.includes(sf.dimension)) sf.dimension = '';
+    const showMatches = sf.scope !== 'articles';
+    const showArticles = sf.scope !== 'systems';
+    const shownMatches = showMatches ? matches : [];
+    const shownArticles = showArticles ? filterArticles(allArticleMatches, sf) : [];
+    if (state.searchFiltersOpen === null) state.searchFiltersOpen = !window.matchMedia?.('(max-width: 767px)').matches;
+    if (dom.searchStatus) { dom.searchStatus.hidden = false; dom.searchStatus.textContent = `${shownMatches.length + shownArticles.length} Treffer für „${trimmed}“`; }
+    renderSearchView(dom.appView, shownMatches, shownArticles, trimmed, {
+      onReset: () => resetSearch(true),
+      searchFilter: {
+        filters: sf, filterOptions, open: state.searchFiltersOpen,
+        counts: { all: matches.length + allArticleMatches.length, systems: matches.length, articles: allArticleMatches.length },
+        onChange: (next) => { state.searchFilters = { ...next }; renderCurrentView(); },
+        onToggle: () => { state.searchFiltersOpen = !state.searchFiltersOpen; renderCurrentView(); }
+      },
+      ...articleActionCallbacks()
+    });
     return;
   }
   if (dom.searchStatus) { dom.searchStatus.hidden = true; dom.searchStatus.textContent = ''; }
@@ -195,6 +216,7 @@ function renderCurrentView() {
 function resetSearch(shouldFocus = false) {
   if (!dom.searchInput) return;
   dom.searchInput.value = '';
+  state.searchFilters = { scope: '', systemId: '', typ: '', dimension: '' };
   renderCurrentView();
   if (shouldFocus) dom.searchInput.focus();
 }
@@ -203,6 +225,7 @@ function handleRouteChange() {
   if (!state.data) return;
   state.route = resolveRoute(window.location.hash, state.data.categories);
   state.filters = { systemId: '', typ: '', dimension: '' };
+  state.searchFilters = { scope: '', systemId: '', typ: '', dimension: '' };
   if (dom.searchInput) dom.searchInput.value = '';
   renderCurrentView();
   window.scrollTo({ top: 0, behavior: 'auto' });

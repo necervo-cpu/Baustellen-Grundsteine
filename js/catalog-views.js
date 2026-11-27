@@ -139,7 +139,7 @@ function buildArticleCards(articles, callbacks) {
   return list;
 }
 
-function buildFilterGroup(label, items, activeValue, onSelect) {
+export function buildFilterGroup(label, items, activeValue, onSelect) {
   const group = el('div', 'filter-group');
   group.append(el('span', 'filter-label', label));
   const row = el('div', 'filter-chips-row');

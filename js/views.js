@@ -1,5 +1,5 @@
 import { countCategoryEntries, sanitizeViegaUrl } from './data.js';
-import { renderCatalogSection, renderArticleHits } from './catalog-views.js';
+import { renderCatalogSection, renderArticleHits, buildFilterGroup } from './catalog-views.js';
 import { createProductThumb } from './media.js';
 
 const el = (tag, className, text) => {
@@ -234,11 +234,52 @@ export function renderSystemDetailView(container, category, subcategory, system,
 }
 
 /** Rendert gemischte Suchergebnisse (Systeme/Fachinfos + Viega-Artikel). */
+function buildSearchFilterBar(cfg) {
+  const { filters, filterOptions, counts, open, onChange, onToggle } = cfg;
+  const active = ['scope', 'systemId', 'typ', 'dimension'].filter((k) => filters[k]).length;
+  const bar = el('div', 'search-filter-bar');
+  const toggle = el('button', 'btn-secondary btn-compact search-filter-toggle');
+  toggle.type = 'button';
+  toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  toggle.append(iconEl('tune'), el('span', null, active > 0 ? `Filter (${active})` : 'Filter'));
+  toggle.addEventListener('click', () => onToggle?.());
+  bar.append(toggle);
+  if (!open) return bar;
+
+  const body = el('div', 'search-filter-body');
+  const set = (key) => (val) => onChange?.(key === 'scope' ? { scope: val, systemId: '', typ: '', dimension: '' } : { ...filters, [key]: val });
+  if (counts.systems > 0 && counts.articles > 0) {
+    body.append(buildFilterGroup('Bereich', [
+      { id: 'systems', label: `Systeme & Fachinfos (${counts.systems})` },
+      { id: 'articles', label: `Viega-Artikel (${counts.articles})` }
+    ], filters.scope, set('scope')));
+  }
+  if (filters.scope !== 'systems' && counts.articles > 0) {
+    if (filterOptions.systems.length > 1) body.append(buildFilterGroup('System', filterOptions.systems, filters.systemId, set('systemId')));
+    if (filterOptions.types.length > 1) body.append(buildFilterGroup('Typ', filterOptions.types.map((t) => ({ id: t, label: t })), filters.typ, set('typ')));
+    if (filterOptions.dimensions.length > 1) body.append(buildFilterGroup('Dimension', filterOptions.dimensions.map((d) => ({ id: d, label: d })), filters.dimension, set('dimension')));
+  }
+  if (active > 0) {
+    const reset = el('button', 'btn-secondary btn-compact', 'Filter zurücksetzen');
+    reset.type = 'button';
+    reset.addEventListener('click', () => onChange?.({ scope: '', systemId: '', typ: '', dimension: '' }));
+    body.append(reset);
+  }
+  bar.append(body);
+  return bar;
+}
+
 export function renderSearchView(container, matches, articleMatches, query, callbacks = {}) {
+  const filterBar = callbacks.searchFilter && (callbacks.searchFilter.counts.all > 0) ? buildSearchFilterBar(callbacks.searchFilter) : null;
   if (matches.length === 0 && articleMatches.length === 0) {
-    return renderStateCard(container, 'empty-state', 'Keine Treffer gefunden', `Für „${query}“ wurden keine passenden Einträge gefunden.`, 'Suche zurücksetzen', callbacks.onReset);
+    if (!filterBar) return renderStateCard(container, 'empty-state', 'Keine Treffer gefunden', `Für „${query}“ wurden keine passenden Einträge gefunden.`, 'Suche zurücksetzen', callbacks.onReset);
+    const empty = el('div');
+    renderStateCard(empty, 'empty-state', 'Keine Treffer gefunden', `Für „${query}“ gibt es mit diesen Filtern keine Einträge.`, 'Suche zurücksetzen', callbacks.onReset);
+    container.replaceChildren(filterBar, ...empty.childNodes);
+    return;
   }
   const fragment = document.createDocumentFragment();
+  if (filterBar) fragment.append(filterBar);
   const buildMatchesSection = () => {
     if (matches.length === 0) return null;
     const sec = el('section', 'search-group');
