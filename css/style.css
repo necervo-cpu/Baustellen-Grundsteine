@@ -1272,6 +1272,15 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+button.entry-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
 /* Search Filter Bar */
 .search-filter-bar {
   display: flex;

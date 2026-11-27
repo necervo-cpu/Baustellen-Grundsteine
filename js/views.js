@@ -1,5 +1,6 @@
 import { countCategoryEntries, sanitizeViegaUrl } from './data.js';
 import { renderCatalogSection, renderArticleHits, buildFilterGroup } from './catalog-views.js';
+import { renderLeitungenSection, renderLeitungHits } from './leitungen-views.js';
 import { createProductThumb } from './media.js';
 
 const el = (tag, className, text) => {
@@ -142,6 +143,17 @@ export function renderCategoryView(container, category, catalogCtx = null) {
       return;
     }
   }
+  if (category.id === 'elektro' && catalogCtx?.leitungen) {
+    const tab = catalogCtx.activeTab === 'leitungen' ? 'leitungen' : 'overview';
+    fragment.append(createSegmentedControl([{ id: 'overview', label: 'Infos' }, { id: 'leitungen', label: 'Leitungen' }], tab, catalogCtx.onTabChange));
+    if (tab === 'leitungen') {
+      const host = el('div');
+      renderLeitungenSection(host, catalogCtx.leitungen);
+      fragment.append(host);
+      container.replaceChildren(fragment);
+      return;
+    }
+  }
   if (category.items.length > 0) {
     const grid = el('div', 'card-grid');
     category.items.forEach((item) => grid.append(renderEntryCard(item, category, false)));
@@ -248,13 +260,13 @@ function buildSearchFilterBar(cfg) {
 
   const body = el('div', 'search-filter-body');
   const set = (key) => (val) => onChange?.(key === 'scope' ? { scope: val, systemId: '', typ: '', dimension: '' } : { ...filters, [key]: val });
-  if (counts.systems > 0 && counts.articles > 0) {
-    body.append(buildFilterGroup('Bereich', [
-      { id: 'systems', label: `Systeme & Fachinfos (${counts.systems})` },
-      { id: 'articles', label: `Viega-Artikel (${counts.articles})` }
-    ], filters.scope, set('scope')));
-  }
-  if (filters.scope !== 'systems' && counts.articles > 0) {
+  const scopes = [
+    { id: 'systems', label: `Systeme & Fachinfos (${counts.systems})`, n: counts.systems },
+    { id: 'articles', label: `Viega-Artikel (${counts.articles})`, n: counts.articles },
+    { id: 'leitungen', label: `Leitungen (${counts.leitungen || 0})`, n: counts.leitungen || 0 }
+  ].filter((entry) => entry.n > 0);
+  if (scopes.length > 1) body.append(buildFilterGroup('Bereich', scopes, filters.scope, set('scope')));
+  if ((!filters.scope || filters.scope === 'articles') && counts.articles > 0) {
     if (filterOptions.systems.length > 1) body.append(buildFilterGroup('System', filterOptions.systems, filters.systemId, set('systemId')));
     if (filterOptions.types.length > 1) body.append(buildFilterGroup('Typ', filterOptions.types.map((t) => ({ id: t, label: t })), filters.typ, set('typ')));
     if (filterOptions.dimensions.length > 1) body.append(buildFilterGroup('Dimension', filterOptions.dimensions.map((d) => ({ id: d, label: d })), filters.dimension, set('dimension')));
@@ -270,8 +282,9 @@ function buildSearchFilterBar(cfg) {
 }
 
 export function renderSearchView(container, matches, articleMatches, query, callbacks = {}) {
+  const leitungMatches = callbacks.leitungMatches || [];
   const filterBar = callbacks.searchFilter && (callbacks.searchFilter.counts.all > 0) ? buildSearchFilterBar(callbacks.searchFilter) : null;
-  if (matches.length === 0 && articleMatches.length === 0) {
+  if (matches.length === 0 && articleMatches.length === 0 && leitungMatches.length === 0) {
     if (!filterBar) return renderStateCard(container, 'empty-state', 'Keine Treffer gefunden', `Für „${query}“ wurden keine passenden Einträge gefunden.`, 'Suche zurücksetzen', callbacks.onReset);
     const empty = el('div');
     renderStateCard(empty, 'empty-state', 'Keine Treffer gefunden', `Für „${query}“ gibt es mit diesen Filtern keine Einträge.`, 'Suche zurücksetzen', callbacks.onReset);
@@ -298,7 +311,16 @@ export function renderSearchView(container, matches, articleMatches, query, call
     sec.append(host);
     return sec;
   };
-  const ordered = /^\d/.test(String(query || '').trim()) ? [buildArticlesSection(), buildMatchesSection()] : [buildMatchesSection(), buildArticlesSection()];
+  const buildLeitungenSection = () => {
+    if (leitungMatches.length === 0) return null;
+    const sec = el('section', 'search-group');
+    sec.append(el('p', 'section-label', 'Leitungen'));
+    const host = el('div');
+    renderLeitungHits(host, leitungMatches, callbacks.onCopyLeitung);
+    sec.append(host);
+    return sec;
+  };
+  const ordered = /^\d/.test(String(query || '').trim()) ? [buildArticlesSection(), buildLeitungenSection(), buildMatchesSection()] : [buildMatchesSection(), buildLeitungenSection(), buildArticlesSection()];
   ordered.filter(Boolean).forEach((sec) => fragment.append(sec));
   container.replaceChildren(fragment);
 }

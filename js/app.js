@@ -1,5 +1,6 @@
 import { loadContentData, resolveRoute, findSystemByRoute, collectMatches } from './data.js';
 import { loadCatalogData, searchArticles, filterArticles, getFilterOptions, formatSingleArticleCopy } from './catalog.js';
+import { loadLeitungenData, searchLeitungen, formatLeitungCopy } from './leitungen.js';
 import { getOrderItems, getOrderTotalCount, addOrderItem, setOrderQty, removeOrderItem, clearOrderList, formatOrderListText, copyToClipboard } from './order-list.js';
 import { renderStateCard, renderStartView, renderCategoryView, renderSystemDetailView, renderSearchView } from './views.js';
 import { renderOrderPanel } from './catalog-views.js';
@@ -11,7 +12,8 @@ const DEFAULT_SUBTITLE = 'Schnellreferenz für die Baustelle';
 const START_ROUTE = { type: 'start', catId: 'start', systemId: null };
 
 const state = {
-  data: null, articles: [], catalogError: false, route: START_ROUTE,
+  data: null, articles: [], catalogError: false, leitungen: null, leitungenError: false,
+  leitungFilters: { typId: '', adern: '', querschnitt: '' }, route: START_ROUTE,
   categoryTab: 'overview', detailTab: 'specs',
   filters: { systemId: '', typ: '', dimension: '' },
   searchFilters: { scope: '', systemId: '', typ: '', dimension: '' },
@@ -110,6 +112,8 @@ function closeLightbox() {
   dom.imageLightbox?.replaceChildren();
 }
 
+const leitungCopyHandler = async (v) => showToast((await copyToClipboard(formatLeitungCopy(v))) ? 'Leitung kopiert' : 'Kopieren fehlgeschlagen');
+
 const articleActionCallbacks = () => ({
   getQty: getArticleQty,
   onOpenImage: (payload) => openLightbox(payload),
@@ -135,6 +139,18 @@ function buildCatalogCtx(lockedSystemId, activeTab, onTabChange) {
       onRetry: () => reloadCatalog(),
       onFilterChange: (next) => { state.filters = { ...next }; renderCurrentView(); },
       ...articleActionCallbacks()
+    }
+  };
+}
+
+function buildLeitungenCtx() {
+  return {
+    data: state.leitungen, error: state.leitungenError, filters: state.leitungFilters,
+    onFilterChange: (next) => { state.leitungFilters = { ...next }; renderCurrentView(); },
+    onCopy: leitungCopyHandler,
+    onRetry: async () => {
+      try { state.leitungen = await loadLeitungenData(); state.leitungenError = false; } catch { state.leitungen = null; state.leitungenError = true; }
+      renderCurrentView();
     }
   };
 }
@@ -183,17 +199,19 @@ function renderCurrentView() {
     if (sf.systemId && !filterOptions.systems.some((o) => o.id === sf.systemId)) sf.systemId = '';
     if (sf.typ && !filterOptions.types.includes(sf.typ)) sf.typ = '';
     if (sf.dimension && !filterOptions.dimensions.includes(sf.dimension)) sf.dimension = '';
-    const showMatches = sf.scope !== 'articles';
-    const showArticles = sf.scope !== 'systems';
-    const shownMatches = showMatches ? matches : [];
-    const shownArticles = showArticles ? filterArticles(allArticleMatches, sf) : [];
+    const leitungMatches = state.leitungen ? searchLeitungen(state.leitungen.varianten, trimmed) : [];
+    const shownMatches = !sf.scope || sf.scope === 'systems' ? matches : [];
+    const shownArticles = !sf.scope || sf.scope === 'articles' ? filterArticles(allArticleMatches, sf) : [];
+    const shownLeitungen = !sf.scope || sf.scope === 'leitungen' ? leitungMatches : [];
     if (state.searchFiltersOpen === null) state.searchFiltersOpen = !window.matchMedia?.('(max-width: 767px)').matches;
-    if (dom.searchStatus) { dom.searchStatus.hidden = false; dom.searchStatus.textContent = `${shownMatches.length + shownArticles.length} Treffer für „${trimmed}“`; }
+    if (dom.searchStatus) { dom.searchStatus.hidden = false; dom.searchStatus.textContent = `${shownMatches.length + shownArticles.length + shownLeitungen.length} Treffer für „${trimmed}“`; }
     renderSearchView(dom.appView, shownMatches, shownArticles, trimmed, {
       onReset: () => resetSearch(true),
+      leitungMatches: shownLeitungen,
+      onCopyLeitung: leitungCopyHandler,
       searchFilter: {
         filters: sf, filterOptions, open: state.searchFiltersOpen,
-        counts: { all: matches.length + allArticleMatches.length, systems: matches.length, articles: allArticleMatches.length },
+        counts: { all: matches.length + allArticleMatches.length + leitungMatches.length, systems: matches.length, articles: allArticleMatches.length, leitungen: leitungMatches.length },
         onChange: (next) => { state.searchFilters = { ...next }; renderCurrentView(); },
         onToggle: () => { state.searchFiltersOpen = !state.searchFiltersOpen; renderCurrentView(); }
       },
@@ -208,7 +226,11 @@ function renderCurrentView() {
   }
   if (state.route.type === 'category') {
     const cat = categories.find((c) => c.id === state.route.catId);
-    if (cat) return renderCategoryView(dom.appView, cat, buildCatalogCtx(null, state.categoryTab, (tab) => { state.categoryTab = tab; renderCurrentView(); }));
+    if (cat) {
+      const ctx = buildCatalogCtx(null, state.categoryTab, (tab) => { state.categoryTab = tab; renderCurrentView(); });
+      if (cat.id === 'elektro') ctx.leitungen = buildLeitungenCtx();
+      return renderCategoryView(dom.appView, cat, ctx);
+    }
   }
   renderStartView(dom.appView, categories);
 }
@@ -226,6 +248,7 @@ function handleRouteChange() {
   state.route = resolveRoute(window.location.hash, state.data.categories);
   state.filters = { systemId: '', typ: '', dimension: '' };
   state.searchFilters = { scope: '', systemId: '', typ: '', dimension: '' };
+  state.leitungFilters = { typId: '', adern: '', querschnitt: '' };
   if (dom.searchInput) dom.searchInput.value = '';
   renderCurrentView();
   window.scrollTo({ top: 0, behavior: 'auto' });
@@ -240,11 +263,13 @@ async function reloadCatalog() {
 async function initData() {
   if (!dom.appView) return;
   try {
-    const [contentRes, catalogRes] = await Promise.allSettled([loadContentData(), loadCatalogData()]);
+    const [contentRes, catalogRes, leitungRes] = await Promise.allSettled([loadContentData(), loadCatalogData(), loadLeitungenData()]);
     if (contentRes.status !== 'fulfilled') throw contentRes.reason;
     state.data = contentRes.value;
     state.articles = catalogRes.status === 'fulfilled' ? catalogRes.value : [];
     state.catalogError = catalogRes.status !== 'fulfilled';
+    state.leitungen = leitungRes.status === 'fulfilled' ? leitungRes.value : null;
+    state.leitungenError = leitungRes.status !== 'fulfilled';
     state.route = resolveRoute(window.location.hash, state.data.categories);
     renderCurrentView();
   } catch {

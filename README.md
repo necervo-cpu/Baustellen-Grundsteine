@@ -44,3 +44,11 @@ Anschließend im Browser `http://localhost:8080` aufrufen.
 - **`dimension`:** erster Wert ist der Hauptdurchmesser (z. B. `22 x 15 x 22 mm`, `15 x 1/2"`); der Dimension-Filter gruppiert nach diesem ersten Wert.
 - **Typen:** neue `typ`-Werte werden im Filter automatisch übernommen. Reihenfolge in `TYPE_ORDER` (`js/catalog.js`), Icons in `ARTICLE_ICON_MAP` (`js/media.js`) pflegen.
 - **Artikelnummern** sind systemübergreifend eindeutig (6 Ziffern). Gemeinsame Produkte (z. B. Sanpress-Rohr 2203/2205) stehen nur bei einem System.
+
+## Leitungsdaten (`data/leitungen.json`)
+
+- **Aufbau:** `typen[]` (technische Hinweise je Leitungstyp, Quelle mit URL und Stand) und `varianten[]` (Aderzahl, Schutzleiter, Querschnitt in mm², Außendurchmesser als ca.-Wert des Herstellers). Es gibt bewusst keine Bild- und keine Artikelnummernfelder.
+- **Quellen:** NYM-J und H07RN-F: Lapp-Produktkatalog; NYY-J: Waskönig+Walter (Eigenschaften 06/2026, Aderzahlen Stand 05/2019); YSLY-JB: Helukabel JB-500 (06/2024). Nicht belegte Kombinationen stehen nicht in den Daten.
+- **Umfang aktuell:** bis 16 mm²; nur JB-Typen mit Schutzleiter (`G`), H07RN-F auch ohne (`x`).
+- **Erweiterung:** neuen Typ in `typen[]` ergänzen, Varianten mit gleicher `typId` anhängen; Filter und Suche übernehmen sie automatisch.
+- **Suche:** `5x2,5`, `5G2.5` und `nym 5g 2,5` werden gleich behandelt.

@@ -1,0 +1,1566 @@
+{
+ "updatedAt": "2026-11-27",
+ "hinweis": "Quellen: Herstellerdatenblätter (siehe quelle je Typ). Außendurchmesser sind ca.-Werte bzw. Bereiche des jeweiligen Herstellers. Fehlende Werte sind nicht verifiziert.",
+ "typen": [
+  {
+   "id": "nym-j",
+   "name": "NYM-J",
+   "gruppe": "Installationsleitung",
+   "kurzbeschreibung": "PVC-Mantelleitung für die Hausinstallation mit grün-gelbem Schutzleiter.",
+   "normen": [
+    "VDE 0250-204"
+   ],
+   "einsatz": "Verlegung auf, im und unter Putz, in Mauerwerk und Beton (nicht direkt in Rüttel- oder Stampfbeton), in trockenen, feuchten und nassen Innenräumen. Im Freien nur bei Schutz vor direkter Sonneneinstrahlung.",
+   "verlegearten": [
+    "innen",
+    "feucht",
+    "fest"
+   ],
+   "aufbau": "Blanke Cu-Leiter, PVC-Aderisolierung, Mantel aus PVC mit Füllung; ab 16 mm² mehrdrähtig.",
+   "aderkennzeichnung": "Bis 5 Adern farbig nach VDE 0293-308 (3G: BN, BU, GNYE; 5G: BN, BK, GY, BU, GNYE); ab 6 Adern schwarz mit weißen Ziffern.",
+   "nennspannung": "300/500 V (Prüfspannung 2000 V)",
+   "temperatur": [
+    "Verlegung: +5 °C bis +60 °C",
+    "Fest verlegt: −40 °C bis +70 °C"
+   ],
+   "biegeradius": "Fest verlegt: 4 × Außendurchmesser",
+   "brandverhalten": "Flammwidrig nach IEC 60332-1-2",
+   "schirmung": "ungeschirmt",
+   "beweglich": false,
+   "quelle": {
+    "label": "Lapp NYM-J (Produktkatalog)",
+    "url": "https://products.lappgroup.com/online-catalogue/power-and-control-cables/building-installation/vde-standard-cables/nym-j.html",
+    "stand": "2026"
+   },
+   "variantenAnzahl": 22
+  },
+  {
+   "id": "nyy-j",
+   "name": "NYY-J",
+   "gruppe": "Erdkabel",
+   "kurzbeschreibung": "PVC-isoliertes Starkstromkabel 0,6/1 kV mit Schutzleiter, auch für Erdverlegung.",
+   "normen": [
+    "VDE 0276-603",
+    "VDE 0276-627"
+   ],
+   "einsatz": "Feste Verlegung in Innenräumen, im Freien, in Erde, in Wasser und in Beton.",
+   "verlegearten": [
+    "innen",
+    "aussen",
+    "erdreich",
+    "fest"
+   ],
+   "aufbau": "Cu-Leiter blank, PVC-Aderisolierung, PVC-Mantel schwarz; ohne Schirm, nicht halogenfrei.",
+   "aderkennzeichnung": "Aderkennzeichnung nach HD 308 S2: bis 5 Adern farbig, ab 7 Adern schwarz mit Ziffern und grün-gelbem Schutzleiter.",
+   "nennspannung": "0,6/1 kV",
+   "temperatur": [
+    "Max. Leitertemperatur: 70 °C",
+    "Montage/Handling: −5 °C bis +70 °C",
+    "Nach Montage ohne Erschütterung: −35 °C bis +70 °C",
+    "Kurzschlusstemperatur: 160 °C"
+   ],
+   "biegeradius": "Fest verlegt: 12 × Außendurchmesser (Mehrleiterkabel)",
+   "brandverhalten": "Flammwidrig nach IEC/EN 60332-1-2, Klasse Eca",
+   "schirmung": "ungeschirmt",
+   "beweglich": false,
+   "quelle": {
+    "label": "Waskönig+Walter Datenblatt NYY-J",
+    "url": "https://www.sentinel-holding.eu/Kunden/Wask%C3%B6nig%2BWalter%20Kabel-Werk%20GmbH%20u.%20Co.%20KG/Produktunterlagen/NYY-J/TDB_nyy-j-de_08.06.2026.pdf",
+    "stand": "Eigenschaften 06/2026, Aderzahlen und Durchmesser Stand 05/2019"
+   },
+   "variantenAnzahl": 41
+  },
+  {
+   "id": "h07rn-f",
+   "name": "H07RN-F",
+   "gruppe": "Gummischlauchleitung",
+   "kurzbeschreibung": "Schwere Gummischlauchleitung für Geräte, Maschinen und Baustellenverteilung.",
+   "normen": [
+    "EN 50525-2-21",
+    "EN 50565-1",
+    "EN 50565-2"
+   ],
+   "einsatz": "Hand- und Versorgungsgeräte bei mittlerer mechanischer Beanspruchung in Industrie und Landwirtschaft; trockene, feuchte und nasse Räume; feste Verlegung z. B. auf Putz. Bei geschützter fester Verlegung bis 1000 V AC.",
+   "verlegearten": [
+    "innen",
+    "aussen",
+    "feucht",
+    "beweglich",
+    "fest"
+   ],
+   "aufbau": "Feindrähtige Cu-Litze Klasse 5, Aderisolierung EI 4, Mantel EM 2 (Gummi); mit HAR-Kennzeichnung.",
+   "aderkennzeichnung": "Bis 5 Adern farbig nach VDE 0293-308; ab 6 Adern schwarz mit weißen Ziffern.",
+   "nennspannung": "450/750 V (Prüfspannung 2500 V)",
+   "temperatur": [
+    "Fest verlegt: −25 °C bis +60 °C",
+    "Gelegentlich bewegt: −25 °C bis +60 °C"
+   ],
+   "biegeradius": "4 bis 8 × Außendurchmesser (EN 50565-1)",
+   "brandverhalten": "Flammwidrig nach IEC 60332-1-2, ölbeständig nach EN 60811-404",
+   "schirmung": "ungeschirmt",
+   "beweglich": true,
+   "quelle": {
+    "label": "Lapp H07RN-F (Produktkatalog)",
+    "url": "https://products.lappgroup.com/online-catalogue/power-and-control-cables/harsh-conditions/rubber-cables/h07rn-f.html",
+    "stand": "2026"
+   },
+   "variantenAnzahl": 38
+  },
+  {
+   "id": "ysly-jb",
+   "name": "YSLY-JB",
+   "gruppe": "Steuerleitung",
+   "kurzbeschreibung": "Flexible PVC-Steuerleitung, farbcodiert, ab 3 Adern mit grün-gelbem Schutzleiter (JB).",
+   "normen": [
+    "DIN VDE 0285-525-2-11"
+   ],
+   "einsatz": "Flexible Anwendungen bei mittlerer mechanischer Beanspruchung mit freier Bewegung, ohne Zugbeanspruchung und ohne Zwangsführung, in trockenen, feuchten und nassen Räumen; nicht für den Einsatz im Freien.",
+   "verlegearten": [
+    "innen",
+    "feucht",
+    "beweglich"
+   ],
+   "aufbau": "Feindrähtige Cu-Litze Klasse 5, PVC-Aderisolierung, Adern in Lagen verseilt, PVC-Mantel grau (RAL 7001).",
+   "aderkennzeichnung": "JB-Farbcode, farbige Adern; Schutzleiter grün-gelb ab 3 Adern in der Außenlage (G = mit Schutzleiter).",
+   "nennspannung": "300/500 V (Prüfspannung Ader/Ader 4000 V)",
+   "temperatur": [
+    "Flexibel: −15 °C bis +80 °C",
+    "Fest verlegt: −40 °C bis +80 °C"
+   ],
+   "biegeradius": "Flexibel: 7,5 × Außendurchmesser; fest verlegt: 4 × Außendurchmesser",
+   "brandverhalten": "Flammwidrig nach IEC 60332-1-2; weitgehend ölbeständig",
+   "schirmung": "ungeschirmt",
+   "beweglich": true,
+   "quelle": {
+    "label": "Helukabel JB-500 Datenblatt (M11001)",
+    "url": "https://assets-cdn.helukabel.com/suppliers/Helukabel/documents/db/HELUKABEL_M11001_EN_GB.pdf",
+    "stand": "06.06.2024"
+   },
+   "variantenAnzahl": 57
+  }
+ ],
+ "varianten": [
+  {
+   "typId": "nym-j",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "8,4",
+   "bezeichnung": "NYM-J 3G1,5",
+   "id": "nym-j-3g1-5"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "9,2",
+   "bezeichnung": "NYM-J 4G1,5",
+   "id": "nym-j-4g1-5"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "9,9",
+   "bezeichnung": "NYM-J 5G1,5",
+   "id": "nym-j-5g1-5"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 7,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "11,6",
+   "bezeichnung": "NYM-J 7G1,5",
+   "id": "nym-j-7g1-5"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 1,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "6",
+   "bezeichnung": "NYM-J 1G2,5",
+   "id": "nym-j-1g2-5"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "9,6",
+   "bezeichnung": "NYM-J 3G2,5",
+   "id": "nym-j-3g2-5"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "10,6",
+   "bezeichnung": "NYM-J 4G2,5",
+   "id": "nym-j-4g2-5"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "11,5",
+   "bezeichnung": "NYM-J 5G2,5",
+   "id": "nym-j-5g2-5"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 7,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "13,7",
+   "bezeichnung": "NYM-J 7G2,5",
+   "id": "nym-j-7g2-5"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 1,
+   "schutzleiter": true,
+   "querschnitt_mm2": 4.0,
+   "aussendurchmesser_mm": "6,7",
+   "bezeichnung": "NYM-J 1G4",
+   "id": "nym-j-1g4"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 4.0,
+   "aussendurchmesser_mm": "11,3",
+   "bezeichnung": "NYM-J 3G4",
+   "id": "nym-j-3g4"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 4.0,
+   "aussendurchmesser_mm": "12,7",
+   "bezeichnung": "NYM-J 4G4",
+   "id": "nym-j-4g4"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 4.0,
+   "aussendurchmesser_mm": "14",
+   "bezeichnung": "NYM-J 5G4",
+   "id": "nym-j-5g4"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 1,
+   "schutzleiter": true,
+   "querschnitt_mm2": 6.0,
+   "aussendurchmesser_mm": "7,2",
+   "bezeichnung": "NYM-J 1G6",
+   "id": "nym-j-1g6"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 6.0,
+   "aussendurchmesser_mm": "12,8",
+   "bezeichnung": "NYM-J 3G6",
+   "id": "nym-j-3g6"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 6.0,
+   "aussendurchmesser_mm": "13,8",
+   "bezeichnung": "NYM-J 4G6",
+   "id": "nym-j-4g6"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 6.0,
+   "aussendurchmesser_mm": "15,5",
+   "bezeichnung": "NYM-J 5G6",
+   "id": "nym-j-5g6"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 1,
+   "schutzleiter": true,
+   "querschnitt_mm2": 10.0,
+   "aussendurchmesser_mm": "8,6",
+   "bezeichnung": "NYM-J 1G10",
+   "id": "nym-j-1g10"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 10.0,
+   "aussendurchmesser_mm": "18",
+   "bezeichnung": "NYM-J 4G10",
+   "id": "nym-j-4g10"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 10.0,
+   "aussendurchmesser_mm": "19,5",
+   "bezeichnung": "NYM-J 5G10",
+   "id": "nym-j-5g10"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 1,
+   "schutzleiter": true,
+   "querschnitt_mm2": 16.0,
+   "aussendurchmesser_mm": "9,6",
+   "bezeichnung": "NYM-J 1G16",
+   "id": "nym-j-1g16"
+  },
+  {
+   "typId": "nym-j",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 16.0,
+   "aussendurchmesser_mm": "23",
+   "bezeichnung": "NYM-J 5G16",
+   "id": "nym-j-5g16"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "11",
+   "bezeichnung": "NYY-J 3G1,5",
+   "id": "nyy-j-3g1-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "12",
+   "bezeichnung": "NYY-J 4G1,5",
+   "id": "nyy-j-4g1-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "13",
+   "bezeichnung": "NYY-J 5G1,5",
+   "id": "nyy-j-5g1-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 7,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "14",
+   "bezeichnung": "NYY-J 7G1,5",
+   "id": "nyy-j-7g1-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 8,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "15",
+   "bezeichnung": "NYY-J 8G1,5",
+   "id": "nyy-j-8g1-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 10,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "16",
+   "bezeichnung": "NYY-J 10G1,5",
+   "id": "nyy-j-10g1-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 12,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "17",
+   "bezeichnung": "NYY-J 12G1,5",
+   "id": "nyy-j-12g1-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 14,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "18",
+   "bezeichnung": "NYY-J 14G1,5",
+   "id": "nyy-j-14g1-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 16,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "19",
+   "bezeichnung": "NYY-J 16G1,5",
+   "id": "nyy-j-16g1-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 19,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "20",
+   "bezeichnung": "NYY-J 19G1,5",
+   "id": "nyy-j-19g1-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 21,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "21",
+   "bezeichnung": "NYY-J 21G1,5",
+   "id": "nyy-j-21g1-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 24,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "22",
+   "bezeichnung": "NYY-J 24G1,5",
+   "id": "nyy-j-24g1-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 30,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "24",
+   "bezeichnung": "NYY-J 30G1,5",
+   "id": "nyy-j-30g1-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 40,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "26",
+   "bezeichnung": "NYY-J 40G1,5",
+   "id": "nyy-j-40g1-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "12",
+   "bezeichnung": "NYY-J 3G2,5",
+   "id": "nyy-j-3g2-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "13",
+   "bezeichnung": "NYY-J 4G2,5",
+   "id": "nyy-j-4g2-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "14",
+   "bezeichnung": "NYY-J 5G2,5",
+   "id": "nyy-j-5g2-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 7,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "15",
+   "bezeichnung": "NYY-J 7G2,5",
+   "id": "nyy-j-7g2-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 10,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "18",
+   "bezeichnung": "NYY-J 10G2,5",
+   "id": "nyy-j-10g2-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 12,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "19",
+   "bezeichnung": "NYY-J 12G2,5",
+   "id": "nyy-j-12g2-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 14,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "19",
+   "bezeichnung": "NYY-J 14G2,5",
+   "id": "nyy-j-14g2-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 16,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "21",
+   "bezeichnung": "NYY-J 16G2,5",
+   "id": "nyy-j-16g2-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 19,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "21",
+   "bezeichnung": "NYY-J 19G2,5",
+   "id": "nyy-j-19g2-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 21,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "22",
+   "bezeichnung": "NYY-J 21G2,5",
+   "id": "nyy-j-21g2-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 24,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "25",
+   "bezeichnung": "NYY-J 24G2,5",
+   "id": "nyy-j-24g2-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 30,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "26",
+   "bezeichnung": "NYY-J 30G2,5",
+   "id": "nyy-j-30g2-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 40,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "29",
+   "bezeichnung": "NYY-J 40G2,5",
+   "id": "nyy-j-40g2-5"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 4.0,
+   "aussendurchmesser_mm": "14",
+   "bezeichnung": "NYY-J 3G4",
+   "id": "nyy-j-3g4"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 4.0,
+   "aussendurchmesser_mm": "15",
+   "bezeichnung": "NYY-J 4G4",
+   "id": "nyy-j-4g4"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 4.0,
+   "aussendurchmesser_mm": "16",
+   "bezeichnung": "NYY-J 5G4",
+   "id": "nyy-j-5g4"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 7,
+   "schutzleiter": true,
+   "querschnitt_mm2": 4.0,
+   "aussendurchmesser_mm": "18",
+   "bezeichnung": "NYY-J 7G4",
+   "id": "nyy-j-7g4"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 6.0,
+   "aussendurchmesser_mm": "15",
+   "bezeichnung": "NYY-J 3G6",
+   "id": "nyy-j-3g6"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 6.0,
+   "aussendurchmesser_mm": "16",
+   "bezeichnung": "NYY-J 4G6",
+   "id": "nyy-j-4g6"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 6.0,
+   "aussendurchmesser_mm": "18",
+   "bezeichnung": "NYY-J 5G6",
+   "id": "nyy-j-5g6"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 7,
+   "schutzleiter": true,
+   "querschnitt_mm2": 6.0,
+   "aussendurchmesser_mm": "19",
+   "bezeichnung": "NYY-J 7G6",
+   "id": "nyy-j-7g6"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 10.0,
+   "aussendurchmesser_mm": "17",
+   "bezeichnung": "NYY-J 3G10",
+   "id": "nyy-j-3g10"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 10.0,
+   "aussendurchmesser_mm": "19",
+   "bezeichnung": "NYY-J 4G10",
+   "id": "nyy-j-4g10"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 10.0,
+   "aussendurchmesser_mm": "20",
+   "bezeichnung": "NYY-J 5G10",
+   "id": "nyy-j-5g10"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 16.0,
+   "aussendurchmesser_mm": "19",
+   "bezeichnung": "NYY-J 3G16",
+   "id": "nyy-j-3g16"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 16.0,
+   "aussendurchmesser_mm": "20",
+   "bezeichnung": "NYY-J 4G16",
+   "id": "nyy-j-4g16"
+  },
+  {
+   "typId": "nyy-j",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 16.0,
+   "aussendurchmesser_mm": "22",
+   "bezeichnung": "NYY-J 5G16",
+   "id": "nyy-j-5g16"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.0,
+   "aussendurchmesser_mm": "8,3 – 10,7",
+   "bezeichnung": "H07RN-F 3G1",
+   "id": "h07rn-f-3g1"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 1,
+   "schutzleiter": false,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "5,7 – 7,1",
+   "bezeichnung": "H07RN-F 1x1,5",
+   "id": "h07rn-f-1x1-5"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 2,
+   "schutzleiter": false,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "8,5 – 11",
+   "bezeichnung": "H07RN-F 2x1,5",
+   "id": "h07rn-f-2x1-5"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "9,2 – 11,9",
+   "bezeichnung": "H07RN-F 3G1,5",
+   "id": "h07rn-f-3g1-5"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "10,2 – 13,1",
+   "bezeichnung": "H07RN-F 4G1,5",
+   "id": "h07rn-f-4g1-5"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "11,2 – 14,4",
+   "bezeichnung": "H07RN-F 5G1,5",
+   "id": "h07rn-f-5g1-5"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 7,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "14,7 – 18,7",
+   "bezeichnung": "H07RN-F 7G1,5",
+   "id": "h07rn-f-7g1-5"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 12,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "17,6 – 22,4",
+   "bezeichnung": "H07RN-F 12G1,5",
+   "id": "h07rn-f-12g1-5"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 19,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "20,7 – 30,7",
+   "bezeichnung": "H07RN-F 19G1,5",
+   "id": "h07rn-f-19g1-5"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 24,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "24,3 – 30,7",
+   "bezeichnung": "H07RN-F 24G1,5",
+   "id": "h07rn-f-24g1-5"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 25,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "25,1 – 35,2",
+   "bezeichnung": "H07RN-F 25G1,5",
+   "id": "h07rn-f-25g1-5"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 1,
+   "schutzleiter": false,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "6,3 – 7,9",
+   "bezeichnung": "H07RN-F 1x2,5",
+   "id": "h07rn-f-1x2-5"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 2,
+   "schutzleiter": false,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "10,2 – 13,1",
+   "bezeichnung": "H07RN-F 2x2,5",
+   "id": "h07rn-f-2x2-5"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "10,9 – 14",
+   "bezeichnung": "H07RN-F 3G2,5",
+   "id": "h07rn-f-3g2-5"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "12,1 – 15,5",
+   "bezeichnung": "H07RN-F 4G2,5",
+   "id": "h07rn-f-4g2-5"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "13,3 – 17",
+   "bezeichnung": "H07RN-F 5G2,5",
+   "id": "h07rn-f-5g2-5"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 7,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "17,1 – 21,8",
+   "bezeichnung": "H07RN-F 7G2,5",
+   "id": "h07rn-f-7g2-5"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 12,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "20,6 – 26,2",
+   "bezeichnung": "H07RN-F 12G2,5",
+   "id": "h07rn-f-12g2-5"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 19,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "25,5 – 36,4",
+   "bezeichnung": "H07RN-F 19G2,5",
+   "id": "h07rn-f-19g2-5"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 24,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "28,8 – 36,4",
+   "bezeichnung": "H07RN-F 24G2,5",
+   "id": "h07rn-f-24g2-5"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 1,
+   "schutzleiter": false,
+   "querschnitt_mm2": 4.0,
+   "aussendurchmesser_mm": "7,2 – 9",
+   "bezeichnung": "H07RN-F 1x4",
+   "id": "h07rn-f-1x4"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 2,
+   "schutzleiter": false,
+   "querschnitt_mm2": 4.0,
+   "aussendurchmesser_mm": "11,8 – 13,4",
+   "bezeichnung": "H07RN-F 2x4",
+   "id": "h07rn-f-2x4"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 4.0,
+   "aussendurchmesser_mm": "12,7 – 16,2",
+   "bezeichnung": "H07RN-F 3G4",
+   "id": "h07rn-f-3g4"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 4.0,
+   "aussendurchmesser_mm": "14 – 17,9",
+   "bezeichnung": "H07RN-F 4G4",
+   "id": "h07rn-f-4g4"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 4.0,
+   "aussendurchmesser_mm": "15,6 – 19,9",
+   "bezeichnung": "H07RN-F 5G4",
+   "id": "h07rn-f-5g4"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 7,
+   "schutzleiter": true,
+   "querschnitt_mm2": 4.0,
+   "aussendurchmesser_mm": "20,1 – 25,5",
+   "bezeichnung": "H07RN-F 7G4",
+   "id": "h07rn-f-7g4"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 1,
+   "schutzleiter": false,
+   "querschnitt_mm2": 6.0,
+   "aussendurchmesser_mm": "7,9 – 9,8",
+   "bezeichnung": "H07RN-F 1x6",
+   "id": "h07rn-f-1x6"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 6.0,
+   "aussendurchmesser_mm": "14,1 – 18",
+   "bezeichnung": "H07RN-F 3G6",
+   "id": "h07rn-f-3g6"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 6.0,
+   "aussendurchmesser_mm": "15,7 – 20",
+   "bezeichnung": "H07RN-F 4G6",
+   "id": "h07rn-f-4g6"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 6.0,
+   "aussendurchmesser_mm": "17,5 – 22,2",
+   "bezeichnung": "H07RN-F 5G6",
+   "id": "h07rn-f-5g6"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 1,
+   "schutzleiter": false,
+   "querschnitt_mm2": 10.0,
+   "aussendurchmesser_mm": "9,5 – 11,9",
+   "bezeichnung": "H07RN-F 1x10",
+   "id": "h07rn-f-1x10"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 10.0,
+   "aussendurchmesser_mm": "19,1 – 24,2",
+   "bezeichnung": "H07RN-F 3G10",
+   "id": "h07rn-f-3g10"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 10.0,
+   "aussendurchmesser_mm": "20,9 – 26,5",
+   "bezeichnung": "H07RN-F 4G10",
+   "id": "h07rn-f-4g10"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 10.0,
+   "aussendurchmesser_mm": "22,9 – 29,1",
+   "bezeichnung": "H07RN-F 5G10",
+   "id": "h07rn-f-5g10"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 1,
+   "schutzleiter": false,
+   "querschnitt_mm2": 16.0,
+   "aussendurchmesser_mm": "10,8 – 13,4",
+   "bezeichnung": "H07RN-F 1x16",
+   "id": "h07rn-f-1x16"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 16.0,
+   "aussendurchmesser_mm": "21,8 – 27,6",
+   "bezeichnung": "H07RN-F 3G16",
+   "id": "h07rn-f-3g16"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 16.0,
+   "aussendurchmesser_mm": "23,8 – 30,1",
+   "bezeichnung": "H07RN-F 4G16",
+   "id": "h07rn-f-4g16"
+  },
+  {
+   "typId": "h07rn-f",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 16.0,
+   "aussendurchmesser_mm": "26,4 – 33,3",
+   "bezeichnung": "H07RN-F 5G16",
+   "id": "h07rn-f-5g16"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.5,
+   "aussendurchmesser_mm": "5,1",
+   "bezeichnung": "YSLY-JB 3G0,5",
+   "id": "ysly-jb-3g0-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.5,
+   "aussendurchmesser_mm": "5,5",
+   "bezeichnung": "YSLY-JB 4G0,5",
+   "id": "ysly-jb-4g0-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.5,
+   "aussendurchmesser_mm": "6,2",
+   "bezeichnung": "YSLY-JB 5G0,5",
+   "id": "ysly-jb-5g0-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 6,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.5,
+   "aussendurchmesser_mm": "6,7",
+   "bezeichnung": "YSLY-JB 6G0,5",
+   "id": "ysly-jb-6g0-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 7,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.5,
+   "aussendurchmesser_mm": "6,7",
+   "bezeichnung": "YSLY-JB 7G0,5",
+   "id": "ysly-jb-7g0-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 8,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.5,
+   "aussendurchmesser_mm": "7,4",
+   "bezeichnung": "YSLY-JB 8G0,5",
+   "id": "ysly-jb-8g0-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 10,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.5,
+   "aussendurchmesser_mm": "8,6",
+   "bezeichnung": "YSLY-JB 10G0,5",
+   "id": "ysly-jb-10g0-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 12,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.5,
+   "aussendurchmesser_mm": "9,1",
+   "bezeichnung": "YSLY-JB 12G0,5",
+   "id": "ysly-jb-12g0-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 14,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.5,
+   "aussendurchmesser_mm": "9,5",
+   "bezeichnung": "YSLY-JB 14G0,5",
+   "id": "ysly-jb-14g0-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 16,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.5,
+   "aussendurchmesser_mm": "10",
+   "bezeichnung": "YSLY-JB 16G0,5",
+   "id": "ysly-jb-16g0-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 30,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.5,
+   "aussendurchmesser_mm": "13,5",
+   "bezeichnung": "YSLY-JB 30G0,5",
+   "id": "ysly-jb-30g0-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.75,
+   "aussendurchmesser_mm": "5,6",
+   "bezeichnung": "YSLY-JB 3G0,75",
+   "id": "ysly-jb-3g0-75"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.75,
+   "aussendurchmesser_mm": "6,3",
+   "bezeichnung": "YSLY-JB 4G0,75",
+   "id": "ysly-jb-4g0-75"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.75,
+   "aussendurchmesser_mm": "6,9",
+   "bezeichnung": "YSLY-JB 5G0,75",
+   "id": "ysly-jb-5g0-75"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 6,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.75,
+   "aussendurchmesser_mm": "7,7",
+   "bezeichnung": "YSLY-JB 6G0,75",
+   "id": "ysly-jb-6g0-75"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 7,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.75,
+   "aussendurchmesser_mm": "7,7",
+   "bezeichnung": "YSLY-JB 7G0,75",
+   "id": "ysly-jb-7g0-75"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 8,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.75,
+   "aussendurchmesser_mm": "8,3",
+   "bezeichnung": "YSLY-JB 8G0,75",
+   "id": "ysly-jb-8g0-75"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 9,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.75,
+   "aussendurchmesser_mm": "9,1",
+   "bezeichnung": "YSLY-JB 9G0,75",
+   "id": "ysly-jb-9g0-75"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 10,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.75,
+   "aussendurchmesser_mm": "9,8",
+   "bezeichnung": "YSLY-JB 10G0,75",
+   "id": "ysly-jb-10g0-75"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 12,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.75,
+   "aussendurchmesser_mm": "10,1",
+   "bezeichnung": "YSLY-JB 12G0,75",
+   "id": "ysly-jb-12g0-75"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 15,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.75,
+   "aussendurchmesser_mm": "11,4",
+   "bezeichnung": "YSLY-JB 15G0,75",
+   "id": "ysly-jb-15g0-75"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 18,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.75,
+   "aussendurchmesser_mm": "12,2",
+   "bezeichnung": "YSLY-JB 18G0,75",
+   "id": "ysly-jb-18g0-75"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 21,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.75,
+   "aussendurchmesser_mm": "12,8",
+   "bezeichnung": "YSLY-JB 21G0,75",
+   "id": "ysly-jb-21g0-75"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 25,
+   "schutzleiter": true,
+   "querschnitt_mm2": 0.75,
+   "aussendurchmesser_mm": "14,3",
+   "bezeichnung": "YSLY-JB 25G0,75",
+   "id": "ysly-jb-25g0-75"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.0,
+   "aussendurchmesser_mm": "6,1",
+   "bezeichnung": "YSLY-JB 3G1",
+   "id": "ysly-jb-3g1"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.0,
+   "aussendurchmesser_mm": "6,6",
+   "bezeichnung": "YSLY-JB 4G1",
+   "id": "ysly-jb-4g1"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.0,
+   "aussendurchmesser_mm": "7,5",
+   "bezeichnung": "YSLY-JB 5G1",
+   "id": "ysly-jb-5g1"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 6,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.0,
+   "aussendurchmesser_mm": "8,1",
+   "bezeichnung": "YSLY-JB 6G1",
+   "id": "ysly-jb-6g1"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 7,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.0,
+   "aussendurchmesser_mm": "8,1",
+   "bezeichnung": "YSLY-JB 7G1",
+   "id": "ysly-jb-7g1"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 8,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.0,
+   "aussendurchmesser_mm": "9",
+   "bezeichnung": "YSLY-JB 8G1",
+   "id": "ysly-jb-8g1"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 9,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.0,
+   "aussendurchmesser_mm": "9,8",
+   "bezeichnung": "YSLY-JB 9G1",
+   "id": "ysly-jb-9g1"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 10,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.0,
+   "aussendurchmesser_mm": "10,6",
+   "bezeichnung": "YSLY-JB 10G1",
+   "id": "ysly-jb-10g1"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 12,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.0,
+   "aussendurchmesser_mm": "10,9",
+   "bezeichnung": "YSLY-JB 12G1",
+   "id": "ysly-jb-12g1"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 14,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.0,
+   "aussendurchmesser_mm": "11,5",
+   "bezeichnung": "YSLY-JB 14G1",
+   "id": "ysly-jb-14g1"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 16,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.0,
+   "aussendurchmesser_mm": "12,3",
+   "bezeichnung": "YSLY-JB 16G1",
+   "id": "ysly-jb-16g1"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 18,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.0,
+   "aussendurchmesser_mm": "12,9",
+   "bezeichnung": "YSLY-JB 18G1",
+   "id": "ysly-jb-18g1"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 20,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.0,
+   "aussendurchmesser_mm": "13,8",
+   "bezeichnung": "YSLY-JB 20G1",
+   "id": "ysly-jb-20g1"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 24,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.0,
+   "aussendurchmesser_mm": "15,4",
+   "bezeichnung": "YSLY-JB 24G1",
+   "id": "ysly-jb-24g1"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 25,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.0,
+   "aussendurchmesser_mm": "15,4",
+   "bezeichnung": "YSLY-JB 25G1",
+   "id": "ysly-jb-25g1"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "6,8",
+   "bezeichnung": "YSLY-JB 3G1,5",
+   "id": "ysly-jb-3g1-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "7,6",
+   "bezeichnung": "YSLY-JB 4G1,5",
+   "id": "ysly-jb-4g1-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "8,3",
+   "bezeichnung": "YSLY-JB 5G1,5",
+   "id": "ysly-jb-5g1-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 6,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "9,2",
+   "bezeichnung": "YSLY-JB 6G1,5",
+   "id": "ysly-jb-6g1-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 7,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "9,2",
+   "bezeichnung": "YSLY-JB 7G1,5",
+   "id": "ysly-jb-7g1-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 8,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "10,1",
+   "bezeichnung": "YSLY-JB 8G1,5",
+   "id": "ysly-jb-8g1-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 11,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "12",
+   "bezeichnung": "YSLY-JB 11G1,5",
+   "id": "ysly-jb-11g1-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 12,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "12,4",
+   "bezeichnung": "YSLY-JB 12G1,5",
+   "id": "ysly-jb-12g1-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 14,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "13",
+   "bezeichnung": "YSLY-JB 14G1,5",
+   "id": "ysly-jb-14g1-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 16,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "13,9",
+   "bezeichnung": "YSLY-JB 16G1,5",
+   "id": "ysly-jb-16g1-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 18,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "14,8",
+   "bezeichnung": "YSLY-JB 18G1,5",
+   "id": "ysly-jb-18g1-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 20,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "15,6",
+   "bezeichnung": "YSLY-JB 20G1,5",
+   "id": "ysly-jb-20g1-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 25,
+   "schutzleiter": true,
+   "querschnitt_mm2": 1.5,
+   "aussendurchmesser_mm": "17,6",
+   "bezeichnung": "YSLY-JB 25G1,5",
+   "id": "ysly-jb-25g1-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 3,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "8,3",
+   "bezeichnung": "YSLY-JB 3G2,5",
+   "id": "ysly-jb-3g2-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 4,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "9,2",
+   "bezeichnung": "YSLY-JB 4G2,5",
+   "id": "ysly-jb-4g2-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 5,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "10,1",
+   "bezeichnung": "YSLY-JB 5G2,5",
+   "id": "ysly-jb-5g2-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 6,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "11,2",
+   "bezeichnung": "YSLY-JB 6G2,5",
+   "id": "ysly-jb-6g2-5"
+  },
+  {
+   "typId": "ysly-jb",
+   "adern": 7,
+   "schutzleiter": true,
+   "querschnitt_mm2": 2.5,
+   "aussendurchmesser_mm": "11,2",
+   "bezeichnung": "YSLY-JB 7G2,5",
+   "id": "ysly-jb-7g2-5"
+  }
+ ]
+}
