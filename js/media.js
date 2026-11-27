@@ -19,7 +19,22 @@ const ARTICLE_ICON_MAP = {
   'T-Stück': 'call_split',
   Muffe: 'join_inner',
   Übergang: 'sync_alt',
-  Reduzierung: 'compress'
+  Reduzierung: 'compress',
+  'Bogen 90° IG': 'turn_right',
+  'Bogen 90° AG': 'turn_right',
+  'Bogen 90° I/A': 'turn_right',
+  'Bogen 45° I/A': 'north_east',
+  Überbogen: 'u_turn_right',
+  'T-Stück reduziert': 'alt_route',
+  'T-Stück IG': 'call_split',
+  'T-Stück AG': 'call_split',
+  'Verschraubung flachdichtend': 'settings_input_component',
+  Schiebemuffe: 'swap_horiz',
+  'Verschraubung flachdichtend IG': 'settings_input_component',
+  'Verschraubung flachdichtend AG': 'settings_input_component',
+  Wandscheibe: 'wall_art',
+  Verschlusskappe: 'stop_circle',
+  Stopfen: 'radio_button_checked'
 };
 
 const el = (tag, className, text) => {

@@ -36,3 +36,11 @@ Anschließend im Browser `http://localhost:8080` aufrufen.
   - Bei Artikeln in `data/viega-artikel.json` das Feld `"bild": "assets/images/viega/291518.jpg"` setzen.
   - Bei den 6 Rohrsystemen in `data/content.json` analog `"bild": "assets/images/viega/<system-id>.webp"` hinterlegen.
 - **Ladeverhalten & Großansicht:** Thumbnails werden ressourcenschonend mit `loading="lazy"` geladen. Fehlt eine Bilddatei oder schlägt das Laden fehl, wird automatisch ein transparentes Material-Symbol als Fallback angezeigt. Geladene System-Hero- und Artikelbilder lassen sich per Klick in einer Lightbox vergrößern.
+
+## Viega-Artikeldaten (`data/viega-artikel.json`)
+
+- **Quelle:** ausschließlich viega.de (Produktseiten unter `/de/produkte/Katalog/Rohrleitungstechnik/…`); nicht verifizierte Werte bleiben `null`.
+- **Optionale Maßfelder** (Default `null`, im Frontend ausgeblendet): `z_mass_mm`, `einstecktiefe_mm`, `laenge_mm`. Erlaubt sind Zahlen und kurze Texte wie `"18 / 22"`, `"Z1: 19, Z2: 11, Z3: 19"` oder `"min. 22"`; angezeigt wird jeweils mit Einheit mm.
+- **`dimension`:** erster Wert ist der Hauptdurchmesser (z. B. `22 x 15 x 22 mm`, `15 x 1/2"`); der Dimension-Filter gruppiert nach diesem ersten Wert.
+- **Typen:** neue `typ`-Werte werden im Filter automatisch übernommen. Reihenfolge in `TYPE_ORDER` (`js/catalog.js`), Icons in `ARTICLE_ICON_MAP` (`js/media.js`) pflegen.
+- **Artikelnummern** sind systemübergreifend eindeutig (6 Ziffern). Gemeinsame Produkte (z. B. Sanpress-Rohr 2203/2205) stehen nur bei einem System.

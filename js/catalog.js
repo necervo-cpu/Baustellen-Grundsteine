@@ -3,7 +3,35 @@ import { sanitizeImageUrl } from './media.js';
 
 const CATALOG_URL = 'data/viega-artikel.json';
 const ARTNR_PATTERN = /^\d{6}$/;
-const TYPE_ORDER = ['Rohr', 'Bogen 90°', 'Bogen 45°', 'T-Stück', 'Muffe', 'Übergang', 'Reduzierung'];
+const TYPE_ORDER = [
+  'Rohr',
+  'Bogen 90°',
+  'Bogen 45°',
+  'Bogen 90° IG',
+  'Bogen 90° AG',
+  'Bogen 90° I/A',
+  'Bogen 45° I/A',
+  'Überbogen',
+  'T-Stück',
+  'T-Stück reduziert',
+  'T-Stück IG',
+  'T-Stück AG',
+  'Muffe',
+  'Schiebemuffe',
+  'Reduzierung',
+  'Übergang',
+  'Verschraubung flachdichtend IG',
+  'Verschraubung flachdichtend AG',
+  'Verschraubung flachdichtend',
+  'Wandscheibe',
+  'Verschlusskappe',
+  'Stopfen'
+];
+const MEASURE_FIELDS = [
+  { key: 'z_mass_mm', label: 'Z-Maß' },
+  { key: 'einstecktiefe_mm', label: 'Einstecktiefe' },
+  { key: 'laenge_mm', label: 'Länge' }
+];
 
 const isRecord = (v) => Boolean(v && typeof v === 'object' && !Array.isArray(v));
 const asText = (v, fallback = '') => (typeof v === 'string' && v.trim() ? v.trim() : fallback);
@@ -18,11 +46,39 @@ function buildSearchHaystack(article) {
     article.bezeichnung,
     article.dimension,
     article.werkstoff_dichtelement,
-    article.ve
+    article.ve,
+    article.z_mass_mm,
+    article.einstecktiefe_mm,
+    article.laenge_mm
   ]
     .filter(Boolean)
     .join(' ')
     .toLowerCase();
+}
+
+/**
+ * Normalisiert ein optionales Maßfeld (Zahl oder Text wie "18 / 22" bzw. "Z1: 18, Z2: 22").
+ * Leere Werte ergeben `null`; Text wird auf zulässige Zeichen und 60 Zeichen begrenzt.
+ * @param {unknown} v
+ * @returns {string|null}
+ */
+function normalizeMeasure(v) {
+  if (typeof v === 'number') return Number.isFinite(v) ? String(v).replace('.', ',') : null;
+  if (typeof v !== 'string') return null;
+  const text = v.trim().replace(/\s+/g, ' ');
+  if (!text || text.length > 60) return null;
+  return /^[\p{L}\p{N}\s.,:;/()+\-–x×]+$/u.test(text) ? text : null;
+}
+
+/**
+ * Liefert vorhandene Maße eines Artikels als Liste {label, value}; leer, wenn alle `null` sind.
+ * @param {object} article
+ * @returns {Array<{label: string, value: string}>}
+ */
+export function getArticleMeasures(article) {
+  return MEASURE_FIELDS
+    .filter(({ key }) => article && article[key])
+    .map(({ key, label }) => ({ label, value: `${article[key]} mm` }));
 }
 
 function normalizeArticle(raw) {
@@ -46,6 +102,9 @@ function normalizeArticle(raw) {
     dimension: asText(raw.dimension, '–'),
     werkstoff_dichtelement: asText(raw.werkstoff_dichtelement, '–'),
     ve,
+    z_mass_mm: normalizeMeasure(raw.z_mass_mm),
+    einstecktiefe_mm: normalizeMeasure(raw.einstecktiefe_mm),
+    laenge_mm: normalizeMeasure(raw.laenge_mm),
     bild: sanitizeImageUrl(raw.bild),
     katalog_url: sanitizeViegaUrl(raw.katalog_url)
   };
@@ -91,7 +150,17 @@ export function searchArticles(articles, rawQuery) {
 }
 
 /**
- * Filtert Artikel exakt nach gesetzten Filter-Chips (`systemId`, `typ`, `dimension`).
+ * Liefert den Hauptdurchmesser (erster Durchmesserwert) als Filterwert, z. B. "22 x 15 x 22 mm" -> "22 mm".
+ * @param {string} dimension
+ * @returns {string|null}
+ */
+export function getMainDimension(dimension) {
+  const match = String(dimension || '').match(/^\s*(\d+(?:[.,]\d+)?)/);
+  return match ? `${match[1]} mm` : null;
+}
+
+/**
+ * Filtert Artikel exakt nach gesetzten Filter-Chips (`systemId`, `typ`, `dimension` = Hauptdurchmesser).
  * @param {Array} articles
  * @param {{systemId?: string, typ?: string, dimension?: string}} filters
  * @returns {Array}
@@ -103,7 +172,7 @@ export function filterArticles(articles, filters = {}) {
   return articles.filter((article) => {
     if (systemId && article.systemId !== systemId) return false;
     if (typ && article.typ !== typ) return false;
-    if (dimension && article.dimension !== dimension) return false;
+    if (dimension && getMainDimension(article.dimension) !== dimension) return false;
     return true;
   });
 }
@@ -150,7 +219,8 @@ export function getFilterOptions(articles, lockedSystemId = null) {
       systemMap.set(article.systemId, article.system || article.systemId);
     }
     if (article.typ) typeSet.add(article.typ);
-    if (article.dimension && article.dimension !== '–') dimSet.add(article.dimension);
+    const mainDim = getMainDimension(article.dimension);
+    if (mainDim) dimSet.add(mainDim);
   }
 
   return {

@@ -1,4 +1,5 @@
 import { sanitizeViegaUrl } from './data.js';
+import { getArticleMeasures } from './catalog.js';
 import { createProductThumb, getArticleFallbackIcon } from './media.js';
 
 const el = (tag, className, text) => {
@@ -94,6 +95,10 @@ function buildArticleTable(articles, callbacks) {
       el('div', 'article-cell-primary', article.bezeichnung),
       el('div', 'article-cell-secondary', `Modell ${article.modell} · VE ${article.ve}`)
     );
+    const measures = getArticleMeasures(article);
+    if (measures.length > 0) {
+      descText.append(el('div', 'article-cell-secondary', measures.map((m) => `${m.label} ${m.value}`).join(' · ')));
+    }
     descWrap.append(buildArticleThumb(article, callbacks), descText);
     descCell.append(descWrap);
 
@@ -120,11 +125,13 @@ function buildArticleCards(articles, callbacks) {
     top.append(el('span', 'article-card-meta', `${article.system} · ${article.typ}`), el('code', 'artnr-code', article.artikelnummer));
     const head = el('div', 'article-card-head');
     head.append(buildArticleThumb(article, callbacks), el('h3', 'article-card-title', article.bezeichnung));
+    const measures = getArticleMeasures(article);
     card.append(
       top,
       head,
       el('p', 'article-card-meta', `Dimension: ${article.dimension} · Modell ${article.modell} · VE ${article.ve}`),
       el('p', 'article-card-meta', article.werkstoff_dichtelement),
+      ...(measures.length > 0 ? [el('p', 'article-card-meta', measures.map((m) => `${m.label}: ${m.value}`).join(' · '))] : []),
       buildArticleActions(article, callbacks)
     );
     list.append(card);
